@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvoiceGuard AI | Invoice Verification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">InvoiceGuard <span>AI</span></div>
+        <div class="status">AI Invoice Verification</div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <span class="tag">SMART INVOICE VALIDATION</span>
+            <h1>Verify invoices with confidence.</h1>
+            <p>Upload an invoice to begin document processing, data extraction and duplicate verification.</p>
+        </section>
+
+        <section class="upload-card">
+            <div class="upload-icon">📄</div>
+            <h2>Upload your invoice</h2>
+            <p>Choose a PDF or scanned invoice image.</p>
+
+            {% if error %}
+                <div class="error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" enctype="multipart/form-data">
+                <label for="invoice" class="file-label">
+                    Select Invoice
+                </label>
+                <input
+                    type="file"
+                    id="invoice"
+                    name="invoice"
+                    accept=".pdf,.png,.jpg,.jpeg"
+                    required
+                >
+                <p class="file-info">PDF, PNG, JPG or JPEG · Maximum 10 MB</p>
+                <button type="submit">Upload & Verify →</button>
+            </form>
+        </section>
+
+        <section class="features">
+            <div class="feature">
+                <h3>01. Data Extraction</h3>
+                <p>Extract invoice details and line items.</p>
+            </div>
+            <div class="feature">
+                <h3>02. Validation</h3>
+                <p>Identify missing or inconsistent information.</p>
+            </div>
+            <div class="feature">
+                <h3>03. Duplicate Check</h3>
+                <p>Flag potentially duplicated invoices.</p>
+            </div>
+        </section>
+
+        <footer>
+            InvoiceGuard AI · Human review required before approval.
+        </footer>
+    </main>
+</body>
+</html>

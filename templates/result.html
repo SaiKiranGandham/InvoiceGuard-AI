@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Analysis - InvoiceGuard AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+
+        <header class="navbar">
+            <h2>InvoiceGuard AI</h2>
+            <span>INVOICE PROCESSING</span>
+        </header>
+
+        <main>
+            <h1>Invoice Analysis Results</h1>
+            <p>Review the information extracted from your uploaded invoice.</p>
+
+            <section class="result-card">
+
+                <h2>{{ message }}</h2>
+
+                <p>
+                    <strong>Uploaded file:</strong>
+                    {{ filename }}
+                </p>
+
+                {% if duplicate %}
+                    <h3>Duplicate Detection</h3>
+                    <p>Duplicate invoice detected. Human review required.</p>
+                {% endif %}
+
+                {% if invoice %}
+
+                    <h3>Extracted Invoice Information</h3>
+
+                    <div class="result-details">
+
+                        <div class="detail-row">
+                            <strong>Vendor Name</strong>
+                            <span>{{ invoice.vendor_name or "Not detected" }}</span>
+                        </div>
+
+                        <div class="detail-row">
+                            <strong>Invoice Number</strong>
+                            <span>{{ invoice.invoice_number or "Not detected" }}</span>
+                        </div>
+
+                        <div class="detail-row">
+                            <strong>Invoice Date</strong>
+                            <span>{{ invoice.invoice_date or "Not detected" }}</span>
+                        </div>
+
+                        <div class="detail-row">
+                            <strong>Total Amount</strong>
+                            <span>{{ invoice.total_amount or "Not detected" }}</span>
+                        </div>
+
+                    </div>
+
+                    <h3>Extracted Line Items</h3>
+
+                    {% if invoice.line_items %}
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th>Quantity</th>
+                                    <th>Unit Price</th>
+                                    <th>Line Total</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for item in invoice.line_items %}
+                                    <tr>
+                                        <td>{{ item.description }}</td>
+                                        <td>{{ item.quantity }}</td>
+                                        <td>{{ item.unit_price }}</td>
+                                        <td>{{ item.line_total }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+
+                    {% else %}
+                        <p>No line items detected. Human verification required.</p>
+                    {% endif %}
+
+                    {% if validation %}
+
+                        <h3>Invoice Validation</h3>
+
+                        <p>
+                            <strong>Status:</strong>
+                            {{ validation.status }}
+                        </p>
+
+                        <h3>Total Calculation Verification</h3>
+
+                        <div class="result-details">
+
+                            <div class="detail-row">
+                                <strong>Invoice Total</strong>
+                                <span>{{ validation.invoice_total if validation.invoice_total is not none else "Not available" }}</span>
+                            </div>
+
+                            <div class="detail-row">
+                                <strong>Calculated Line-item Total</strong>
+                                <span>{{ validation.calculated_total }}</span>
+                            </div>
+
+                            <div class="detail-row">
+                                <strong>Difference</strong>
+                                <span>{{ validation.difference if validation.difference is not none else "Not available" }}</span>
+                            </div>
+
+                        </div>
+
+                        {% if validation.errors %}
+                            <h3>Validation Errors</h3>
+                            <ul>
+                                {% for error in validation.errors %}
+                                    <li>{{ error }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+
+                        {% if validation.warnings %}
+                            <h3>Validation Warnings</h3>
+                            <ul>
+                                {% for warning in validation.warnings %}
+                                    <li>{{ warning }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+
+                        {% if validation.is_valid %}
+                            <p>All basic validation checks passed.</p>
+                        {% endif %}
+
+                    {% endif %}
+
+                {% else %}
+                    <p>Invoice extraction could not be completed. Please check the message above.</p>
+                {% endif %}
+
+                <p class="review-note">
+                    Human review is required before invoice approval.
+                </p>
+
+                <a href="{{ url_for('index') }}">Upload Another Invoice</a>
+
+            </section>
+        </main>
+
+        <footer>
+            InvoiceGuard AI · Human review required before approval.
+        </footer>
+
+    </div>
+</body>
+</html>
