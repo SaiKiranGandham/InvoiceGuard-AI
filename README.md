@@ -113,12 +113,12 @@ py -m pip install -r requirements.txt
 ```powershell
 py app.py
 ```
+##  Live Demo
 
-Open the application in your browser:
+**Try InvoiceGuard AI:**  
+https://invoiceguard-ai-3.onrender.com/
 
-```text
-http://127.0.0.1:5000
-```
+Upload an invoice and explore invoice data extraction, validation, and duplicate detection
 
 ## How It Works
 
